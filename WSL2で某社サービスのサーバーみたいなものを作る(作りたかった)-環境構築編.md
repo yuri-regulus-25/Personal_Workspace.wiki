@@ -97,7 +97,7 @@ ip addr show eth0 | grep "inet " | awk '{print $2}' | cut -d/ -f1
 172.0.0.0
 [user@WINDOWS ~]$
 ```
-4. Windows側で利用できるようポートフォワード設定を実施する(PS)
+4. Windows側で利用できるようポートフォワード設定を実施する(PS)  
 末尾のIPアドレスは3.で確認したIPアドレスを入力する
 ```
 netsh interface portproxy add v4tov4 listenport=80 listenaddress=0.0.0.0 connectport=80 connectaddress=127.0.0.0
@@ -149,7 +149,7 @@ sudo dnf -y install php
 ```
 php -v
 ```
-3. Apacheのドキュメントディレクトリに適当なPHPファイルを配置する
+3. Apacheのドキュメントディレクトリに適当なPHPファイルを配置する  
 内容は以下
 ```
 <?php
@@ -238,7 +238,8 @@ sudo systemctl restart postgresql-14
 ```
 netsh interface portproxy add v4tov4 listenport=5432 listenaddress=0.0.0.0 connectport=5432 connectaddress=127.0.0.0
 ```
-IPアドレスは"Apacheインストール&構築"の4. ので順で確認しておくこと
+IPアドレスは"Apacheインストール&構築"の4.で確認しておくこと  
+
 2. Windowsのファイアウォール設定を行う(ブロックされた場合など)
 
 ## Sambaインストール&設定
