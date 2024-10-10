@@ -135,7 +135,7 @@ sudo chmod 755 /home/user/public_html
 ```
 sudo systemctl restart httpd
 ```
-1. /home/user/public_html内にHTMLファイルを配置し、動作確認を実施する  
+8. /home/user/public_html内にHTMLファイルを配置し、動作確認を実施する  
 アクセスするには今回の例ではURLは以下の形  
 http://localhost/~user/  
 userは自分のユーザー名を置換しておく
@@ -261,12 +261,14 @@ browsable = yes
 guest ok = yes
 ```
 `SambaUserName`は適当なユーザー名を指定しておく  
-pathの`user`はAlmaLinuxのユーザー名となる  
+pathの`user`はAlmaLinuxのユーザー名となる
+
 4. Sambaのユーザー設定を行う(bash)
 ```
 sudo smbpasswd -a <WSLのユーザー名>
 ```
-WSLのユーザー名を確認するにはbashで`whoami`を実行すれば参照可能  
+WSLのユーザー名を確認するにはbashで`whoami`を実行すれば参照可能
+
 5. Windowsのエクスプローラーでネットワークドライブの割り当てを実行  
 フォルダーには"\\(WSL IPアドレス)\(`SambaUserName`)"を設定する  
 その後、資格情報を確認されるため、4. で設定したユーザー名とパスワードを入力すれば完了
