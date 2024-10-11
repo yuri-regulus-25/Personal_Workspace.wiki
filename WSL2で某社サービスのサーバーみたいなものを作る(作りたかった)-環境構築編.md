@@ -119,10 +119,10 @@ sudo vim /etc/httpd/conf.d/userdir.conf
 4. `UserDir public_html`を追記 or コメントアウトする(Vim)
 5. ディレクトリ設定を追加する(Vim)
 ```
-<Directory /home/*/public_html>
-    AllowOverride All
+<Directory "/home/*/public_html">
+    AllowOverride FileInfo AuthConfig Limit Indexes
     Options MultiViews Indexes SymLinksIfOwnerMatch IncludesNoExec
-    Require all granted
+    Require method GET POST OPTIONS
 </Directory>
 ```
 6. /home/user/public_html を作成, パーミッション設定を行う(bash)
