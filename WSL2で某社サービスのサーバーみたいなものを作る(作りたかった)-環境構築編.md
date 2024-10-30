@@ -116,26 +116,27 @@ sudo vim /etc/httpd/conf/httpd.conf
 ```
 sudo vim /etc/httpd/conf.d/userdir.conf
 ```
-4. `UserDir public_html`を追記 or コメントアウトする(Vim)
-5. ディレクトリ設定を追加する(Vim)
+4. `UserDir Disabled`をコメント(Vim)
+5. `UserDir public_html`を追記 or コメントアウトする(Vim)
+6. ディレクトリ設定を追加する(Vim)
 ```
 <Directory "/home/*/public_html">
     AllowOverride FileInfo AuthConfig Limit Indexes
     Options MultiViews Indexes SymLinksIfOwnerMatch IncludesNoExec
-    Require method GET POST OPTIONS
+    Require all granted
 </Directory>
 ```
-6. /home/user/public_html を作成, パーミッション設定を行う(bash)
+7. /home/user/public_html を作成, パーミッション設定を行う(bash)
 ```
 sudo chown -R user:user /home/user/public_html
 sudo chmod 755 /home/user
 sudo chmod 755 /home/user/public_html
 ```
-7. Apacheサービスの再起動を行う(bash)
+8. Apacheサービスの再起動を行う(bash)
 ```
 sudo systemctl restart httpd
 ```
-8. /home/user/public_html内にHTMLファイルを配置し、動作確認を実施する  
+9. /home/user/public_html内にHTMLファイルを配置し、動作確認を実施する  
 アクセスするには今回の例ではURLは以下の形  
 http://localhost/~user/  
 userは自分のユーザー名を置換しておく
